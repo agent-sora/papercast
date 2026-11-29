@@ -1488,3 +1488,14 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - Publish: build_rss 651 episodes; banner "added 3 new episodes (651 total)"; pushed gh-pages.
 - Live verify: GH Pages lagged ~12 min (still 648/404s at +3 min); then feed=651 items, all 3 mp3 HTTP 200 at /episodes/2026-11-28-<id>.mp3, banner fresh, .nojekyll present on origin/gh-pages.
 - Outcome: RUN COMPLETE.
+
+## 2026-11-29 03:45 UTC — Nightly batch (6 episodes, post-snapshot HF additions)
+- papers_date 2026-11-27 (weekend snap): prior night covered 6 HF keepers; R4 re-check via `fetch_papers.py --date 2026-11-27 --force` surfaced 16 NEW post-snapshot HF papers (22 total in fresh feed).
+- True-upvote re-pull of the 16: top keepers 34813 Solve-Vision-with-Code (65), 34693 ShowNow (22), 32238 Boundary-Aware Policy (8), 30494 Context Engineers (7), 32993 Radev clinical (5), 30483 DB-damage (5). 6 keepers >= 3 → no arXiv fallback needed (R2 not triggered).
+- 6 episodes drafted Day=2026-11-29 (R1): 2611.34813, 2611.34693, 2611.32238, 2611.30494, 2611.32993, 2611.30483.
+- Gates: lint total FAILs:0 (word counts 1340-1426); numeric_spotcheck total unexplained:0, no whitelist needed.
+- Fixed one cross-paper contamination during drafting: "14/22 baselines worse than constant-confidence" belongs to 32993, removed from 30494 draft.
+- Commit 6e2db8f pre-synth; synth_batch --only-prefix 2026-11-29: done=6 failed=0 (audio 508-632s, 127-158s wall each, ~13 min total, serial under flock).
+- build_rss: 657 episodes. publish.sh: "added 6 new episodes (657 total)", pushed gh-pages.
+- Live verify (GH Pages lagged ~5 min; still 651/404 at +1.5 min): feed=657 items, all 6 mp3s HTTP 200, banner fresh "added 6", origin/gh-pages has .nojekyll.
+- RUN COMPLETE.
