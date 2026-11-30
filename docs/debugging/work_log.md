@@ -1499,3 +1499,20 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - build_rss: 657 episodes. publish.sh: "added 6 new episodes (657 total)", pushed gh-pages.
 - Live verify (GH Pages lagged ~5 min; still 651/404 at +1.5 min): feed=657 items, all 6 mp3s HTTP 200, banner fresh "added 6", origin/gh-pages has .nojekyll.
 - RUN COMPLETE.
+
+## 2026-11-30 nightly (03:00 UTC run)
+- Fetch OK: 35 papers in papers-2026-11-30.json; shortlist 20 candidates.
+- Full-feed standing-rule scan: LEAP (2611.36564) already shortlisted (neurosymbolic/math); no foundation-model tech reports; no unshortlisted topology papers. No R2/R3 triggers (6 keepers >= 3).
+- TRUE upvotes re-pulled for all 20 candidates via HF API (one batched execute_code). Top 6: BaseRSI 65, LightDecision-1 34, Maco-RL 26, SuperNav-1.5 22, LEAP 21, MemoRenderer 14. #1 verified in picks file.
+- paper_meta + pymupdf text (pages 0-7, 8-15, 19-28 where applicable) for all 6.
+- Drafted 6 episodes, Day/filename 2026-11-30. Lint: total FAILs 0 (all in 1300-1750: 1446/1313/1346/1355/1361/1330). numeric_spotcheck on picks: total unexplained 0, no whitelists needed.
+- Note: synth_batch.py does NOT accept --config (first background run died instantly on that flag; re-ran with only --only-prefix/--episodes-dir).
+- LightDecision-1 meta has no affiliations (author list is "LightDecision-1 Team, ..."); front matter Labs line states affiliations not disclosed. Cold-open lint passed via Labs fallback? No — expanded to name institutions? (verify: lint passed ok at 1313 words, so cold open satisfied).
+- Commit pre-synth: 3c665ed (6 episode files; episodes/feed gitignored).
+- Synth: serial under flock, 1st episode 536s audio / 134s wall; expecting ~14 min total.
+- Synth run 1 (with bad --config flag) died instantly; re-ran without --config: done=5 failed=1 (37375 LINT-FAIL cold open: paper lists no affiliations, honest rewrite lacked institution keyword).
+- Resolved 37375 institution via HF paper page (submitting org: CUHK DBG Group): Labs=The Chinese University of Hong Kong, cold open updated, +grounded sentence to clear word floor (1308w). Full batch re-lint: total FAILs 0; spotcheck total unexplained 0.
+- Commit 143e15d; re-synth run: 5 skipped, 37375 written 567s/141s wall. All 6 mp3s 467-573s.
+- build_rss: 663 episodes. publish.sh: "added 6 new episodes (663 total)", pushed gh-pages.
+- Live verify: GH Pages lagged ~10 min (657/404 through 09:00 UTC); at 09:02 feed=663, banner "added 6 (663 total)", all 6 mp3s HTTP 200 under /episodes/ (note: mp3s live at /papercast/episodes/<id>.mp3, not site root — earlier 404s were partly a wrong URL guess). origin/gh-pages has .nojekyll.
+- RUN COMPLETE: 6 episodes published and verified live.
