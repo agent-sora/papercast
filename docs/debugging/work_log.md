@@ -1516,3 +1516,16 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - build_rss: 663 episodes. publish.sh: "added 6 new episodes (663 total)", pushed gh-pages.
 - Live verify: GH Pages lagged ~10 min (657/404 through 09:00 UTC); at 09:02 feed=663, banner "added 6 (663 total)", all 6 mp3s HTTP 200 under /episodes/ (note: mp3s live at /papercast/episodes/<id>.mp3, not site root — earlier 404s were partly a wrong URL guess). origin/gh-pages has .nojekyll.
 - RUN COMPLETE: 6 episodes published and verified live.
+
+## 2026-12-01 nightly (03:00 UTC run) — 6 episodes, RUN COMPLETE
+- Fetch OK: 49 papers in papers-2026-12-01.json; shortlist 31 candidates.
+- Full-feed standing-rule scan: no new foundation-model tech reports; no unshortlisted topology/open-recipe/math/interpretability/neurosymbolic papers (selector caught the relevant lanes). No R2/R3 triggers (6 keepers >= 3).
+- TRUE upvotes re-pulled for all 31 via HF API (execute_code blocked for cron; used .tmp/upvote_pull.py via terminal). Top 6: MeT 66, LoopTitan 55, MarrBench 51, EmbodiedExploreGym 49, Skill-Venus 47, AAAWorld 29. #1 (MeT) verified first in picks file.
+- paper_meta + pymupdf text (pages 0-7, 8-15) for all 6.
+- 6 episodes drafted Day/filename 2026-12-01: 2611.37432 MeT, 2611.34821 LoopTitan, 2611.38006 MarrBench, 2611.36464 EmbodiedExploreGym, 2611.38132 Skill-Venus, 2611.38800 AAAWorld.
+- Gates: lint total FAILs 0 (1304-1352 words); numeric_spotcheck total unexplained 0. Spotcheck flagged 6 numbers — all hand-verified grounded (MeT THUMOS14 200 val / 213 test, SSv2 168,913 train / 24,777 val; Skill-Venus Recall@5 +13.27, per-model 79.79; AAAWorld 11,794 evaluations). Fixed one mis-grounded MeT THUMOS14 video count (was a guess, corrected to paper's 200/213).
+- Commit pre-synth: fff402d (6 episode files).
+- synth_batch --only-prefix 2026-12-01: done=6 failed=0, audio 422-508s, ~12.5 min serial under flock.
+- build_rss: 669 episodes. publish.sh: "added 6 new episodes (669 total)", pushed gh-pages.
+- Live verify: GH Pages lagged ~5 min (663/404 through try 6); at try 7 feed=669, all 6 mp3s HTTP 200 under /papercast/episodes/, banner "added 6 (669 total)", origin/gh-pages has .nojekyll.
+- Outcome: RUN COMPLETE.
