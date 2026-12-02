@@ -1,50 +1,48 @@
-#!/usr/bin/env python3
-"""Re-pull true HF upvotes for the day's selected papers.
+"""Pull true HuggingFace upvote counts for a day's paper candidates.
 
-Usage: .venv/bin/python debugging/pull_upvotes.py <papers-date>
-Reads episodes/feed/selected-<date>.json, hits the HF API per id (paced),
-writes .tmp/upvotes-<date>.json with {id: upvotes, feed_extra_ids: [...]}.
+Usage: python debugging/pull_upvotes.py <papers-<D>.json> <out-true-upvotes.json>
+Fetches https://huggingface.co/api/papers/<id> for every arxiv id in the
+day's feed with honest pacing; prints a ranked table (upvotes, id, title).
+Network failures are recorded as null and the script still exits 0 so the
+nightly flow can proceed with whatever came back.
 """
-import json, sys, time, urllib.request
+import json
+import sys
+import time
+import urllib.request
 
-PC = '/home/patrick/papercast'
-
-def fetch_upvotes(pid):
-    url = f'https://huggingface.co/api/papers/{pid}'
-    req = urllib.request.Request(url, headers={'User-Agent': 'papercast-nightly/1.0'})
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(req, timeout=15) as r:
-                d = json.loads(r.read())
-            return d.get('paper', {}).get('upvotes') or d.get('upvotes', 0)
-        except Exception as e:
-            if attempt == 2:
-                return f'ERR:{e}'
-            time.sleep(2)
 
 def main():
-    date = sys.argv[1]
-    sel = json.load(open(f'{PC}/episodes/feed/selected-{date}.json'))
-    papers = json.load(open(f'{PC}/episodes/feed/papers-{date}.json'))
-    plist = papers if isinstance(papers, list) else (papers.get('papers') or papers.get('items') or [])
-    results = {}
-    for p in sel:
-        pid = p['arxiv_id']
-        results[pid] = fetch_upvotes(pid)
-        time.sleep(0.5)
-    ids = set(results)
-    feed_extra = []
-    for p in plist:
-        aid = p.get('arxiv_id') or p.get('id')
-        if aid and aid not in ids:
-            feed_extra.append(aid)
-    json.dump({'ids': results, 'feed_extra_ids': feed_extra},
-              open(f'{PC}/.tmp/upvotes-{date}.json', 'w'))
-    ranked = sorted(results.items(), key=lambda kv: (kv[1] if isinstance(kv[1], int) else -1), reverse=True)
-    for pid, u in ranked:
-        title = next((p['title'] for p in sel if p['arxiv_id'] == pid), '')[:85]
-        print(f'{u}\t{pid}\t{title}')
-    print('feed_extra:', len(feed_extra))
+    feed_path, out_path = sys.argv[1], sys.argv[2]
+    feed = json.load(open(feed_path))
+    ids = [p["arxiv_id"] for p in feed["papers"]]
 
-if __name__ == '__main__':
+    up = {}
+    for aid in ids:
+        url = f"https://huggingface.co/api/papers/{aid}"
+        for attempt in range(3):
+            try:
+                req = urllib.request.Request(
+                    url, headers={"User-Agent": "papercast-nightly/1.0"}
+                )
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    up[aid] = json.load(r).get("upvotes", 0)
+                break
+            except Exception:
+                if attempt == 2:
+                    up[aid] = None
+                time.sleep(3)
+        time.sleep(1.2)
+
+    json.dump(up, open(out_path, "w"), indent=1)
+
+    rows = [(up.get(i), p["title"][:80], i) for i, p in zip(ids, feed["papers"])]
+    rows.sort(key=lambda r: -(r[0] or -1))
+    for u, t, i in rows:
+        print(u, i, t)
+    ok = sum(1 for v in up.values() if v is not None)
+    print("fetched ok:", ok, "/", len(ids))
+
+
+if __name__ == "__main__":
     main()
