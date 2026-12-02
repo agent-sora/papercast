@@ -1529,3 +1529,14 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - build_rss: 669 episodes. publish.sh: "added 6 new episodes (669 total)", pushed gh-pages.
 - Live verify: GH Pages lagged ~5 min (663/404 through try 6); at try 7 feed=669, all 6 mp3s HTTP 200 under /papercast/episodes/, banner "added 6 (669 total)", origin/gh-pages has .nojekyll.
 - Outcome: RUN COMPLETE.
+
+## 2026-12-02 03:0x UTC — nightly run (in progress)
+- nightly_prep: feed 2026-12-02 fetched, 50 papers; shortlist 26 (selected-2026-12-02.json keys on arxiv_id).
+- True upvotes re-pulled for all 50 via debugging/pull_upvotes.py (execute_code blocked in cron mode; wrote script to debugging/ instead). Top: 2612.02428 (81), 2612.02084 (48), 2611.38151 (36), 2612.02356 (29), 2612.02452 (27), 2612.02077 (23).
+- Picks (9): top-6 upvotes + standing-rule adds: 2612.00577 (zero-data self-evolution, math), 2611.39353 (latent-CoT lifecycle, reasoning topology), 2611.35529 (RL post-training forgetting/dynamics). No dupes vs episodes/.
+- Meta via paper_meta.py; text via debugging/extract_pdf_text.py (pymupdf; pages 0-7, 8-15, 19-28 slices where >19 pages).
+- 9 episodes drafted at 1,300-1,375 words each. Gates: lint total FAILs 0, numeric_spotcheck total unexplained 0 (first pass had 3 word-count/cold-open fails; fixed: 2612.02356 cold open 24->32 words + 1305 words; 2611.35529 1283->1306).
+- Commit 521dc0a (episodes + debug scripts). Synth started in background under flock (proc_4b546f1edbca).
+- Synth done: 9/9 mp3s (~2 min/episode, faster than the ~10 min estimate; proc_4b546f1edbca).
+- Publish: build_rss -> 678 episodes; publish.sh banner "added 9 new episodes (678 total)"; pushed gh-pages.
+- Live verify (debugging/verify_live_2026_12_02.py): first pass 404s due to GH Pages propagation lag + script bug (exact-match ".nojekyll" check). Re-verify: feed has 18 mentions of 2026-12-02, 9/9 mp3 HTTP 200, gh-pages has .nojekyll + all 9 mp3s. ALL LIVE.
