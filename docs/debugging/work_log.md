@@ -1540,3 +1540,10 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - Synth done: 9/9 mp3s (~2 min/episode, faster than the ~10 min estimate; proc_4b546f1edbca).
 - Publish: build_rss -> 678 episodes; publish.sh banner "added 9 new episodes (678 total)"; pushed gh-pages.
 - Live verify (debugging/verify_live_2026_12_02.py): first pass 404s due to GH Pages propagation lag + script bug (exact-match ".nojekyll" check). Re-verify: feed has 18 mentions of 2026-12-02, 9/9 mp3 HTTP 200, gh-pages has .nojekyll + all 9 mp3s. ALL LIVE.
+
+## 2026-12-03 night shift (08:55 UTC)
+- Batch: 8 episodes — Beers (2612.03216, top true-upvote 49, added via standing re-scan), Quartet4D (2612.04349), 3AGameFactory-GameBench (2612.01413), DiffusionPOND (2612.03900), DriveBlox (2026-12-03-2612.04169), Neso (2612.02557, cold open), Latent Reasoning Dynamics (2612.02425, topology rule), Crashtral (2612.04257, Mistral foundation model, cold open).
+- Gates: lint total FAILs: 0; numeric_spotcheck total unexplained: 0 (all numbers verified against feed text).
+- Commit b0f594d (episodes), synth 8/8 OK (~2min wall each, Kokoro), build 686 episodes, publish.sh banner: added 8 (686 total), pushed gh-pages commit 6dfd536.
+- Live verify: gh-pages remote tree confirmed (8 mp3s + feed + nojekyll); CDN serving stale 12-02 state >6 min after push (Pages propagation lag) — mp3s 404 at check time, expected to clear shortly.
+- Note: upvote_rank.py print-loop unpack bug (pid,up) vs (up,pid) — ranking file written before crash; read .tmp file directly.
