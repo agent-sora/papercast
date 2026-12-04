@@ -1547,3 +1547,10 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - Commit b0f594d (episodes), synth 8/8 OK (~2min wall each, Kokoro), build 686 episodes, publish.sh banner: added 8 (686 total), pushed gh-pages commit 6dfd536.
 - Live verify: gh-pages remote tree confirmed (8 mp3s + feed + nojekyll); CDN serving stale 12-02 state >6 min after push (Pages propagation lag) — mp3s 404 at check time, expected to clear shortly.
 - Note: upvote_rank.py print-loop unpack bug (pid,up) vs (up,pid) — ranking file written before crash; read .tmp file directly.
+
+## 2026-12-04 03:00 UTC — Nightly batch (full slate)
+- Fetch OK: papers-2026-12-04.json, 45 papers; selected shortlist 24 (stale upvotes, re-pulled true HF upvotes).
+- Picks (8): 2612.05086 (SWM2, 64 up, #1), 2611.41659 (Time to Ground, 63), 2612.03907 (Recurloop, 43, reasoning-model topology), 2612.03411 (USDCraft v2, 34), 2612.05163 (EviPilot, 31), 2612.04334 (Native AR video, 29), 2612.05986 (ABot-World-0.5, 6, foundation-model tech report — Iris-5B + Halo-30B world models), 2612.05654 (TensorLean, 9, llm_for_math + neurosymbolic — first formal verification of production GPU kernels).
+- All 8 Day: 2026-12-04 per R1 (publish date). No duplicates vs archive; no R2/R3 fallback needed (>=3 HF keepers).
+- Gates: lint_script total FAILs: 0 (after expansion passes — first drafts 1096-1272 words, expanded to 1338-1605); numeric_spotcheck total unexplained: 0. Expanded paragraphs spot-verified against extracted text (FlashAttention-3 bounds bug, tile-loop invariants, PhysTracer/EventAlign, UCF-101 I2V, Euclidean pick example — all present in feed text).
+- Committed bf5117a before synth. Synth running under flock (serial).
