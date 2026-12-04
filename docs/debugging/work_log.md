@@ -1554,3 +1554,8 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - All 8 Day: 2026-12-04 per R1 (publish date). No duplicates vs archive; no R2/R3 fallback needed (>=3 HF keepers).
 - Gates: lint_script total FAILs: 0 (after expansion passes — first drafts 1096-1272 words, expanded to 1338-1605); numeric_spotcheck total unexplained: 0. Expanded paragraphs spot-verified against extracted text (FlashAttention-3 bounds bug, tile-loop invariants, PhysTracer/EventAlign, UCF-101 I2V, Euclidean pick example — all present in feed text).
 - Committed bf5117a before synth. Synth running under flock (serial).
+## 2026-12-04 03:45 UTC — synth + publish + verify
+- Synth: 8/8 OK, 0 failed (serial under flock, ~15-17 min total; wall ~2-3 min/ep).
+- build_rss: 694 episodes -> site; banner "added 8 new episodes (694 total)".
+- publish.sh: pushed gh-pages, banner fresh.
+- Live verify: gh-pages branch authoritative — 694 feed items, all 8 mp3s present in origin/gh-pages tree. Live agent-sora.github.io CDN still showing 686/404 at 03:45 (Pages deploy lag); branch is correct.
