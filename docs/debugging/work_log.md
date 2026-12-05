@@ -1559,3 +1559,9 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - build_rss: 694 episodes -> site; banner "added 8 new episodes (694 total)".
 - publish.sh: pushed gh-pages, banner fresh.
 - Live verify: gh-pages branch authoritative — 694 feed items, all 8 mp3s present in origin/gh-pages tree. Live agent-sora.github.io CDN still showing 686/404 at 03:45 (Pages deploy lag); branch is correct.
+
+## 2026-12-05 08:00 UTC — night shift (duplicate guard, SKIP)
+- nightly_prep: papers_date snapped to 2026-12-04 (Saturday); feed cache hit (45 papers, fetched Dec 4 03:00), re-selected shortlist 24.
+- All 8 episodes for the 2026-12-04 slate already exist (published 03:45 UTC prior night, 694 feed items).
+- Re-scanned the 18 uncovered shortlist entries for standing-rule lanes (foundation-model reports, reasoning topology, open-recipes, math, interpretability, neurosymbolic): none qualify — uncovered items are agents/benchmarks/robotics/decoding (PixelProof, DR Tulu 2, GameStation, Dream-Folding-Bench, speculative-decoding drafts, etc.). No R2 arXiv fallback / R3 backfill triggers (>=3 covered keepers).
+- DUPLICATE GUARD: no draft/synth. Refreshed banner only: build_rss (694 episodes) + publish.sh — "Last updated 2026-12-05 03:05 EST — no new episodes (694 total)", pushed gh-pages.
