@@ -1565,3 +1565,11 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - All 8 episodes for the 2026-12-04 slate already exist (published 03:45 UTC prior night, 694 feed items).
 - Re-scanned the 18 uncovered shortlist entries for standing-rule lanes (foundation-model reports, reasoning topology, open-recipes, math, interpretability, neurosymbolic): none qualify — uncovered items are agents/benchmarks/robotics/decoding (PixelProof, DR Tulu 2, GameStation, Dream-Folding-Bench, speculative-decoding drafts, etc.). No R2 arXiv fallback / R3 backfill triggers (>=3 covered keepers).
 - DUPLICATE GUARD: no draft/synth. Refreshed banner only: build_rss (694 episodes) + publish.sh — "Last updated 2026-12-05 03:05 EST — no new episodes (694 total)", pushed gh-pages.
+
+## 2026-12-06 08:00 UTC — night shift (FULL BATCH, 6 episodes)
+- nightly_prep: papers_date 2026-12-04 (Saturday); cache had 45 papers from the Dec 4 03:00 snapshot. The 12-05 run hit the duplicate guard on that stale snapshot, so R4 applied: fetch_papers.py --date 2026-12-04 --force re-pulled 78 papers (33 added after the original snapshot). Re-selected: 43 keepers, 37 of them uncovered by existing episodes.
+- True upvotes re-pulled for all 43 candidates. Top 6 uncovered by true upvotes: 2612.00725 (PuzzleMixEscape, 234), 2612.04357 (Grounded Policy Learning, 39), 2612.06137 (PrismGuard, 37), 2612.05396 (WBench-Long, 32), 2612.02821 (DR Tulu 2, 26), 2612.05675 (Dream-Folding-Bench, 24). #1 (2612.00725) verified in picks.
+- Standing-rule scan of the full 78-paper feed: no new foundation-model reports, no reasoning-topology papers, nothing newly in the four user lanes among uncovered keepers (speculative-decoding drafts already ruled non-qualifying 12-05). Top-6 cut stands.
+- Drafted all 6 (Day: 2026-12-06 per R1). Two factual fixes on 2612.04357 before gates: SFT baselines (61.2/66.9) belong to UI-Venus-2-9B on the same 1,000 AgentNet trajectories, not Qwen3.5-9B; removed an unverified per-category claim about the 48.0 OSWorld-Verified result.
+- Gates: lint total FAILs: 0 (final word counts 1314-1395); numeric_spotcheck total unexplained: 0 (all flags checked by hand against episodes/feed/text).
+- Committed episodes before synth; synth_batch --only-prefix 2026-12-06 running under kokoro.lock.
