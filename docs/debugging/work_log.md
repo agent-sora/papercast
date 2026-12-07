@@ -1573,3 +1573,13 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - Drafted all 6 (Day: 2026-12-06 per R1). Two factual fixes on 2612.04357 before gates: SFT baselines (61.2/66.9) belong to UI-Venus-2-9B on the same 1,000 AgentNet trajectories, not Qwen3.5-9B; removed an unverified per-category claim about the 48.0 OSWorld-Verified result.
 - Gates: lint total FAILs: 0 (final word counts 1314-1395); numeric_spotcheck total unexplained: 0 (all flags checked by hand against episodes/feed/text).
 - Committed episodes before synth; synth_batch --only-prefix 2026-12-06 running under kokoro.lock.
+
+## 2026-12-07 night shift (UTC ~03:30-04:10)
+
+- Feed healthy: 28 papers, 16 shortlisted. Stale upvotes refreshed via .tmp/true_upvotes.py (HF API re-pull, keyed on arxiv_id; execute_code blocked in cron → script via terminal).
+- Slate = top-6 true upvotes: 2612.04464 (39), 2612.07890 (31), 2612.07395 (31), 2611.35062 (25), 2612.03822 (22), 2612.07628 (20). Re-scanned remaining 22 abstracts: no standing-rule overrides (MSA2 is sparse-attention infrastructure, not a new foundation-model release or reasoning-topology paper).
+- 6 episodes drafted (Day: 2026-12-07). Gates: lint FAILs 0, numeric_spotcheck unexplained 0 (PokéWorld "battles" and VFX "magic circles" are paper terminology, kept).
+- Synth: 6/6 OK under flock, ~120-150s wall each (~15 min total — much faster than the 10-min/episode estimate).
+- Publish: build_rss (706 episodes) + publish.sh → banner "added 6 new episodes (706 total)".
+- Live verify: GH Pages CDN lagged ~10 min (live showed 700 items + 404s while origin/gh-pages already had everything incl. .nojekyll); after ~10 min: feed 706, all 6 mp3 HTTP 200. Verified via curl, not exit codes.
+- Note: build_rss.py lives at scripts/build_rss.py (cron prompt says bare build_rss.py).
