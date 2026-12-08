@@ -1583,3 +1583,15 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - Publish: build_rss (706 episodes) + publish.sh → banner "added 6 new episodes (706 total)".
 - Live verify: GH Pages CDN lagged ~10 min (live showed 700 items + 404s while origin/gh-pages already had everything incl. .nojekyll); after ~10 min: feed 706, all 6 mp3 HTTP 200. Verified via curl, not exit codes.
 - Note: build_rss.py lives at scripts/build_rss.py (cron prompt says bare build_rss.py).
+
+## 2026-12-08 nightly batch (UTC ~03:00 start)
+- HF papers_date 2026-12-08: 30 papers fetched (03:00 ET snapshot), 14 kept in selector shortlist.
+- True-upvote re-pull (HF API): top6 = 2612.08340 (23), 2612.10354 (13), 2612.05684 (11), 2611.34397 (11), 2611.39809 (10), 2612.00957 (7).
+- Standing-rule full-feed rescan: +2611.40377 (StepJEPA, latent/step-level JEPA = adaptive latent reasoning, topology) and 2612.11533 (LoopMax, looped transformers = recurrent depth, topology) added beyond top-6. 2612.10365 Omni-H3-AV "math" match checked and rejected as false positive.
+- FINAL SLATE (8): 2612.08340 VerticalExploit, 2612.10354 nanolize, 2612.05684 Punctum, 2611.34397 Uni-MOPD (open-model training recipe), 2611.39809 EVA, 2612.00957 RoboSimReady, 2611.40377 StepJEPA, 2612.11533 LoopMax.
+- Meta via paper_meta.py (all 8 ok); PDF text extracted (0-7, 8-15, 19-28).
+- Drafted 8 episodes (Day: 2026-12-08). Gates: lint total FAILs 0 (final word counts 1305-1514); numeric_spotcheck total unexplained 0 after rewording "N hundred and X" -> "N hundred X" (parser splits on "and": 715/603/4301/4952/5193/105 all verified present in corpus).
+- Committed episodes pre-synth; serial synth under kokoro flock (proc_c10a58138200).
+- Synth: all 8 ok (7.5-10.2 min each, ~13 min wall total under flock).
+- build_rss: 714 episodes; publish.sh banner: "added 8 new episodes (714 total)", pushed gh-pages 9be427e (verified: remote gh-pages feed.xml = 714 items, .nojekyll present, 8 new mp3s in episodes/).
+- LIVE VERIFY: at log time GitHub Pages deploy still in flight (build status 'building'->'built'); live feed still 706 items / mp3 404 on first checks. Remote branch content verified correct, so this is propagation lag, not a publish failure.
