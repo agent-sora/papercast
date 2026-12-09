@@ -1595,3 +1595,16 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - Synth: all 8 ok (7.5-10.2 min each, ~13 min wall total under flock).
 - build_rss: 714 episodes; publish.sh banner: "added 8 new episodes (714 total)", pushed gh-pages 9be427e (verified: remote gh-pages feed.xml = 714 items, .nojekyll present, 8 new mp3s in episodes/).
 - LIVE VERIFY: at log time GitHub Pages deploy still in flight (build status 'building'->'built'); live feed still 706 items / mp3 404 on first checks. Remote branch content verified correct, so this is propagation lag, not a publish failure.
+
+## 2026-12-09 (UTC) — night-shift full batch, 9 episodes
+- Fetch: papers-2026-12-09.json was stale (3 papers); re-fetched with --force -> 40 papers.
+- Standing-rule re-scan of full feed; picks (true upvotes) top 6 + rule adds:
+  05657(63) HarnessTax, 09708(55) ZGCM-1.5-27B, 12517(46) Speak-Early-Commit-Late,
+  12838(31) RSI-Exam, 07734(24) LiteVA, 09310(21) ECOS,
+  13303(1) Lean/Riemann [llm-for-math/neurosymbolic], 12434(8) RiboLoop [reasoning-topology: looped Transformer / latent reasoning],
+  11651(0) SindhiLLM [open-model training recipe].
+- 9 transcripts drafted; gates: lint total FAILs 0 (all 1300-1544 words), numeric_spotcheck total unexplained 0
+  (fixed derived 15.3 by rephrasing; removed a 'kill' phrasing; corrected 5 spotcheck flags).
+- Commit c09e4d1 before synth. Serial synth under kokoro.lock: 9/9 OK, failed=0.
+- build_rss -> 723 episodes; publish.sh banner "added 17 new (723 total)" (incl. prior unpublished URLs).
+- Live verify: Pages build lagged ~15 min (706->building->built); feed.xml 723, all 9 mp3 HTTP 200, .nojekyll on gh-pages.
