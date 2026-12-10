@@ -1608,3 +1608,34 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - Commit c09e4d1 before synth. Serial synth under kokoro.lock: 9/9 OK, failed=0.
 - build_rss -> 723 episodes; publish.sh banner "added 17 new (723 total)" (incl. prior unpublished URLs).
 - Live verify: Pages build lagged ~15 min (706->building->built); feed.xml 723, all 9 mp3 HTTP 200, .nojekyll on gh-pages.
+
+## 2026-12-10 04:20 UTC — nightly batch: 9 episodes published
+
+- Feed 2026-12-10: HF snapshot had candidates; re-ranked by TRUE HF upvotes via
+  .tmp/night_rank.py (feed dict shape: {"papers": [...]}). Picks: 13820 (106),
+  00978 (69), 11844 (57), 15097 (39), 11463 (38), 13082 (37) + standing rules
+  15467 (1), 13265 (0), 08720 (0).
+- 9 episodes drafted (Day: 2026-12-10 per R1): PsyPhys-Bench, Kairos 3.2,
+  Coding2Anything, WeMM-Embedding-Omni, CausalViT, OpticsLab, MixLoop,
+  MoE routing predictability, NLA refusal read/write.
+- Gates: lint total FAILs 0 (after word-count expansions on 5 episodes:
+  00978/08720/11844/13082/15097/15467/13265 all landed 1300-1400); numeric
+  spotcheck total unexplained 0 after grounding "five hundred fifty billion"
+  -> "552-billion DeepSeek-V4.1-Flash" (corpus: 552B) and "zero point seven
+  six" -> "zero point seven five six" (corpus: +0.756).
+- Labs for 15467 (MixLoop) not in PDF text: superscripts only; resolved from
+  arXiv abs page / author list -> ETH Zurich, Amazon AGI/SCOT, UPenn, AWS AI.
+- Commit 7be8b51 (episodes) + synth voices commit.
+- Synth: --only-prefix is a FILENAME prefix (date), NOT arXiv id — first loop
+  with per-id prefixes hit NO_TRANSCRIPTS_MATCHED; one
+  `synth_batch.py --only-prefix 2026-12-10` under flock covers the whole batch
+  (~2 min/episode wall here, much faster than the 10-min estimate). Two tool
+  timeouts mid-batch; script is resumable (skips valid mp3s), 3 invocations
+  total, final SYNTH_BATCH_DONE done=2 failed=0 skipped=7. 9 mp3s written.
+- Publish: scripts/build_rss.py (732 episodes) + publish.sh site -> banner
+  "Last updated 2026-12-10 04:14 EST — added 9 new episodes (732 total)",
+  pushed gh-pages 2d1c762.
+- Verify: origin/gh-pages (post-fetch) has feed with 732 items, 9 new
+  2026-12-10 files, .nojekyll. Live CDN still serving 723/old banner at
+  +~20 min (Pages rebuild lag on 732-mp3 push; known propagation delay).
+  Live mp3 200s pending rebuild; branch state is authoritative.
