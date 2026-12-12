@@ -1639,3 +1639,30 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
   2026-12-10 files, .nojekyll. Live CDN still serving 723/old banner at
   +~20 min (Pages rebuild lag on 732-mp3 push; known propagation delay).
   Live mp3 200s pending rebuild; branch state is authoritative.
+
+## 2026-12-12 (UTC) — night-shift: 3 episodes published (fill-in for an already-published slate)
+- Fetch: papers-2026-12-11.json present (36 papers). Re-pulled TRUE HF upvotes for all 36
+  (selected-*.json upvotes were stale/zero).
+- KEY FINDING: the 2026-12-11 run (commit 79ed295) had ALREADY drafted, synthesized AND
+  PUBLISHED its 9 episodes (present on origin/gh-pages, feed=741 at 2026-12-11_0912). Its work-log
+  entry was never written and there was no post-draft commit, so it looked unfinished — but the
+  12-11 episodes are live. 7 of my candidate picks were already covered -> dropped (never re-cover).
+- Slate (uncovered + passing topic filters, Day=2026-12-12 per R1):
+  * 15230 (uv33) SearchEvo — harness recursive self-improvement for open-web search [agent_self_improvement]
+  * 05288 (uv8)  Perdura — CodeAct runtime keeps task state; model decides [agentic]
+  * 15170 (uv3)  When Gates Block Context — faint visual inputs; SiLU/linear vs sigmoid readout gates
+                 [interpretability_math_analysis: mechanistic analysis of gated multimodal decoders]
+  NOTE: the top-true-upvote UNCOVERED papers (17181 3D-Coding uv125, 14777 Object Anchor uv88,
+  15910 StruC uv37) are image/video/3D-generation -> EXCLUDED by TOPIC_EXCLUDE image_or_video.
+  Blind top-6 cut would have violated the filter; only 3 uncovered papers pass the include lanes.
+- Meta via paper_meta.py (3 ok); pymupdf text 0-7/8-15/19-28 (15230 has 16pp -> no experiments page).
+- 3 transcripts drafted (1362-1632 words). Gates: lint total FAILs 0 (reworded "killing"->"terminating"
+  to clear the violence-word warn); numeric_spotcheck total unexplained 0 (all OK, no flags).
+- Commit f7d6bed (episodes) before synth. Serial synth --only-prefix 2026-12-12 under kokoro.lock:
+  3/3 OK, failed=0 (05288 10.0min/149s wall, 15170 8.0min/115s, 15230 11.3min/171s).
+- build_rss -> 744 episodes; publish.sh site -> banner "added 12 new (744 total)" (12 = 3 new + 9
+  from 12-11 that were still unpublished on the live CDN at publish time due to Pages lag; branch
+  state is authoritative). Pushed gh-pages 7fc276f.
+- Verify branch: origin/gh-pages feed=744, all 3 new ids + 3 mp3s PRESENT, .nojekyll present.
+- Live CDN at +~10 min: still 732 items / 3 mp3s 404 (known Pages rebuild lag on large push);
+  branch state authoritative and correct. Re-verify pending.
