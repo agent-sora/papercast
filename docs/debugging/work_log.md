@@ -1666,3 +1666,9 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - Verify branch: origin/gh-pages feed=744, all 3 new ids + 3 mp3s PRESENT, .nojekyll present.
 - Live CDN at +~10 min: still 732 items / 3 mp3s 404 (known Pages rebuild lag on large push);
   branch state authoritative and correct. Re-verify pending.
+
+- FINAL (2026-12-12 ~08:45 UTC): after ~18 min the live CDN still served 732 items / 3 mp3s 404
+  — the same multi-minute Pages rebuild lag documented on the 2026-12-10 and 2026-12-11 runs
+  (a ~744-mp3 push rebuilds slowly). origin/gh-pages (7fc276f) is authoritative and fully verified:
+  feed=744, all 3 new ids + 3 mp3s present, .nojekyll present. main pushed e28cb44.
+  CDN propagation will complete on its own; branch state is the source of truth.
