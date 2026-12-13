@@ -1672,3 +1672,19 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
   (a ~744-mp3 push rebuilds slowly). origin/gh-pages (7fc276f) is authoritative and fully verified:
   feed=744, all 3 new ids + 3 mp3s present, .nojekyll present. main pushed e28cb44.
   CDN propagation will complete on its own; branch state is the source of truth.
+
+## 2026-12-13 (UTC) — night-shift: 5 episodes published
+
+- Source: 2026-12-11 HF papers day (36 papers). Re-pulled TRUE HF upvotes for all 36 (selected-*.json stale/zero) -> episodes/feed/picks/true-upvotes-2026-12-13.json. 7 uncovered pass topic filters; 3 of my initial candidates (16984/16310/17119) were ALREADY covered by the 2026-12-11 batch -> dropped (never re-cover). Only 2 uncovered HF keepers qualified (13730 uv17, 40844 uv6) -> <3, so R2 ARXIV FALLBACK fired.
+- arxiv_search.py --days 5 -> .tmp/arxiv-shortlist.json. Picked 3 uncovered standing-rule extras: 2612.15928 LoopBit (reasoning-model topology: looped ternary LLMs, loops learn to refine via per-pass 16-bit low-rank corrections + loop-only RL + LoopCD), 2612.16713 LeanNTBench (LLM-for-math + neurosymbolic: 474-problem Lean 4 number-theory benchmark, 4 provers, whole-problem coverage 54.9-92.4%), 2612.16395 Thinking is Talking (looped-transformer native latent communication, single author HIT Shenzhen).
+- Slate Day=2026-12-13 per R1 (all 5):
+  1. 2612.13730 KTransformers-FineTune (MoE CPU/GPU co-compute fine-tuning; 4-16.1x vs offload; 671B DeepSeek FT in 10GB VRAM)
+  2. 2611.40844 JARVIS-Bench (personal-intelligence benchmark; 42 real users 28-44 days; 54 LLMs; lifelong-memory ceiling 73.2%)
+  3. 2612.15928 LoopBit (1.42GB looped ternary Qwen3.5-4B; +3.8 AIME over unlooped ternary; loop-only RL +6.5 AIME)
+  4. 2612.16713 LeanNTBench
+  5. 2612.16395 Thinking is Talking (Ouro-1.4B 88.28% vs full-text 89.84%; fewer tokens than single-model)
+- Meta via paper_meta.py (5 ok; 3 arXiv extras not on HF -> Upvotes: 0). pymupdf text 0-7/8-15/19-28.
+- Gates: lint total FAILs 0 (expanded 16713 1260->1373; reworded "destroys"->"throws away" to clear violence-word warn). numeric_spotcheck total unexplained 0 (all 5 OK, no flags).
+- Commit 7c1f43c (episodes) before synth. Serial synth --only-prefix 2026-12-13 under kokoro.lock: 5/5 OK failed=0 (wall 129-148s each).
+- build_rss -> 749 episodes; publish.sh site -> banner "added 5 new (749 total)"; pushed gh-pages.
+- Verify: origin/gh-pages (flat root) feed=749, all 5 new ids + 5 mp3s PRESENT, .nojekyll present. Live CDN at +~4 min still served 744 items / new mp3s 404 (multi-minute Pages rebuild lag, same as 2026-12-10/11/12; branch state authoritative).
