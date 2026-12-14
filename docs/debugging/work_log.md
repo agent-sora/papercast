@@ -1688,3 +1688,22 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - Commit 7c1f43c (episodes) before synth. Serial synth --only-prefix 2026-12-13 under kokoro.lock: 5/5 OK failed=0 (wall 129-148s each).
 - build_rss -> 749 episodes; publish.sh site -> banner "added 5 new (749 total)"; pushed gh-pages.
 - Verify: origin/gh-pages (flat root) feed=749, all 5 new ids + 5 mp3s PRESENT, .nojekyll present. Live CDN at +~4 min still served 744 items / new mp3s 404 (multi-minute Pages rebuild lag, same as 2026-12-10/11/12; branch state authoritative).
+
+## 2026-12-14 08:55 UTC — Nightly batch (7 episodes) published
+
+- Slate (7): top 6 by true HF upvotes + 1 standing-rule foundation-model extra.
+  - 2612.16318 LingSante-3.1-flash (60) - Inclusion AI medical MoE (560B total / 25B active), MOPD/E-MOPD.
+  - 2612.18627 Lento 1.0 (45) - Qwen3.8-27B robot-use agent, Min ARI, RUAInfer 0.89s.
+  - 2612.17541 Fermata / CollaParte (32) - robot timing-shift benchmark; action-leakage fix.
+  - 2612.13193 Robota-RSI (11) - NVIDIA recursive self-improvement of robot harnesses.
+  - 2612.18324 WaveRL (10) - Zhejiang/Alibaba; waveform-interface GRPO speech distillation.
+  - 2612.18226 CoWISE (8) - HKUST; jointly train LLM agent + world model.
+  - 2612.18943 Qwen-Image-2.1 (7) - standing-rule extra; open image-gen foundation model, 6.7x speedup.
+- True upvotes re-pulled live from HF API (.tmp/pull_ups.py, keyed on arxiv_id); #1 = LingSante verified in picks.
+- Gates (one call each): lint_script.py total FAILs: 0; numeric_spotcheck.py total unexplained: 0 (all 7 OK).
+- Word counts (body only, 1300-1750 window): 1319/1461/1334/1306/1369/1311/1304 - all in range.
+- Note: WaveRL draft initially cited 30.2%/6.7% silent-utterance figures NOT grounded in paper text; removed before gate. Win-rate figures corrected to per-model (StepAudio2-mini 70/62/58, Fun-Audio-Chat-8B 74/66/64/60) after verifying against text.
+- Fermata (2612.17541) affiliations resolved from PDF page 1: Seoul National Univ. of Science and Technology; KAIST; ETH Zurich; Maum.ai; Seoul National University (Labs field corrected from earlier guess).
+- Synth: 7/7 OK, serial under flock, ~152s wall each, no failures. synth_batch also re-stamped Voice: on 17 older episodes (Voice-only changes).
+- Publish: build_rss (756 episodes) + publish.sh. First publish hit a gh-pages clone hang at 180s; re-ran with longer timeout, OK.
+- Live verify: feed 749 -> 756; all 7 mp3 HTTP 200; banner "added 7 new episodes (756 total)"; .nojekyll present. GitHub Pages edge lagged ~4 min before propagation (polled to confirm).
