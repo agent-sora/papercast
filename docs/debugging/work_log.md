@@ -1707,3 +1707,21 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - Synth: 7/7 OK, serial under flock, ~152s wall each, no failures. synth_batch also re-stamped Voice: on 17 older episodes (Voice-only changes).
 - Publish: build_rss (756 episodes) + publish.sh. First publish hit a gh-pages clone hang at 180s; re-ran with longer timeout, OK.
 - Live verify: feed 749 -> 756; all 7 mp3 HTTP 200; banner "added 7 new episodes (756 total)"; .nojekyll present. GitHub Pages edge lagged ~4 min before propagation (polled to confirm).
+
+## 2026-12-15 09:15 UTC — Nightly batch (7 episodes) published
+
+- Fetch OK: 27 papers in full feed, 19 shortlisted; cached upvotes stale (all 0) so true upvotes re-pulled live from HF API (.tmp/rank_upvotes.py, keyed on arxiv_id). #1 by true upvotes = OpenPhysics-Bench (81), verified in picks.
+- Slate (7): top 6 by true HF upvotes + 1 standing-rule foundation-model extra (Rule a).
+  - 2612.18501 OpenPhysics-Bench (81) - autonomous-AI-physics research benchmark, 50 tasks / 41 open problems.
+  - 2612.19038 ArcheOne-3D (36) - instruction-guided monocular 3D grounding MLLM, 858K images.
+  - 2612.19433 OpenOCRv2 (30) - open general OCR, 60M+ recognition crops data engine.
+  - 2612.20313 NexTron (29) - RAM-centric training engine, up to 54.9% MFU on H100.
+  - 2612.21728 AuxGeoWAM (20) - auxiliary geometry denoising for world-action robot models.
+  - 2612.20551 SENS (19) - self-evolving LLM via on-policy distillation, +24.28pp math.
+  - 2612.19976 Valen-Decision-1.5 (4) - standing-rule extra; open 5-model (0.8B-27B) "System One" decision family, Apache 2.0.
+- Standing-rule re-scan: LoopServe (2612.20507) excluded from topology lane (serving system, not a new loop/adaptive-depth arch); NexTron kept as top-6 not as a training-recipe (infra, no trained model/data+HP recipe); no neurosymbolic or math-agent paper beyond SENS.
+- Gates (one call for the batch): lint_script.py total FAILs: 0; numeric_spotcheck.py total unexplained: 0. Two parser-artifact flags whitelisted after manual verification: 2612.19038 "eight hundred fifty eight thousand" (corpus "858K images"; parser -> 158000) and 2612.19976 "five twenty seven billion" ("five open models" adjacent to "27B"; parser merged phantom 32B).
+- Word counts (body only, 1300-1750 window): 1364/1302/1415/1342/1362/1300/1406 - all in range. Five drafts (19038/19433/20313/21728/20551) landed short of the floor on first write and were expanded with grounded paper detail before the gate.
+- Commit before synth (3a4e5c8). Synth: 7/7 OK, serial under flock .tmp/kokoro.lock, ~116-142s wall each, 0 failures.
+- Publish: build_rss (763 episodes) + publish.sh. Banner "added 7 new episodes (763 total)", pushed gh-pages.
+- Live verify: feed 756 -> 763; all 7 mp3 HTTP 200 (correct path episodes/<date>-<id>.mp3 — first verify pass used a bare top-level path and got false 404s); banner "added 7"; .nojekyll present on origin/gh-pages. GitHub Pages edge lagged ~5 min; polled to confirm before declaring PASS.
