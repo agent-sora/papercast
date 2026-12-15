@@ -79,6 +79,14 @@ ALLOWED = {
     # Parser splits the hyphenated "twenty-seven", so the surviving fragment
     # "hundred twenty seven million" is whitelisted (verified 2026-11-26).
     ("2611.33144", "hundred twenty seven million"),
+    # 2612.19038 (ArcheOne-3D, 2026-12-15): corpus carries "858K images"; parser
+    # mis-parses spoken "eight hundred fifty eight thousand" (858000) as 158000
+    # (verified 2026-12-15).
+    ("2612.19038", "hundred fifty eight thousand"),
+    # 2612.19976 (Valen-Decision-1.5, 2026-12-15): "five open ... models" sits next
+    # to "twenty-seven billion" (the 27B model); parser merges into phantom 32B
+    # (verified 2026-12-15).
+    ("2612.19976", "five twenty seven billion"),
 }
 
 
