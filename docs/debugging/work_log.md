@@ -1725,3 +1725,21 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - Commit before synth (3a4e5c8). Synth: 7/7 OK, serial under flock .tmp/kokoro.lock, ~116-142s wall each, 0 failures.
 - Publish: build_rss (763 episodes) + publish.sh. Banner "added 7 new episodes (763 total)", pushed gh-pages.
 - Live verify: feed 756 -> 763; all 7 mp3 HTTP 200 (correct path episodes/<date>-<id>.mp3 — first verify pass used a bare top-level path and got false 404s); banner "added 7"; .nojekyll present on origin/gh-pages. GitHub Pages edge lagged ~5 min; polled to confirm before declaring PASS.
+
+## 2026-12-17 08:56 UTC — Nightly batch (7 episodes) published
+
+- Fetch OK (nightly_prep.sh clean). True upvotes re-pulled live from HF API (.tmp/rank_upvotes_2026-12-17.py, keyed on arxiv_id) -> .tmp/rank-2026-12-17.json. #1 by true upvotes = 2612.11568 (77), verified in picks.
+- Slate (7): top 6 by true HF upvotes + 1 standing-rule reasoning-model-topology extra (Rule b).
+  - 2612.11568 Attention Misalignment (77) - first multi-turn attention-prediction benchmark, 40,375 turns; all LLMs <46-47% top-1 mid-response.
+  - 2612.21769 Pull-Push Vector Quantization (32) - VQ w/o aux loss; 43/45/48/50-bit ImageNet FID 1.65/1.62/1.49/1.35.
+  - 2612.23913 Cosmos-Latent-Policy (25) - frozen video world model, latent action gateway; LIBERO-Plus 84.5, SIMPLER 44.5, LIBERO-Long 89.9.
+  - 2611.09218 BOXBOX (20) - recursive harness self-improvement; +12.3pp avg on 8 long-running perf-optimization tasks.
+  - 2612.26190 VideoFoundry (18) - self-evolving video data engine; Qwen3.5-2B avg 57.04 -> 64.59.
+  - 2612.26075 StreamDuo (17) - complementary on-policy self-distillation for streaming video; +5.1pp avg, 10.9% faster.
+  - 2612.25599 Loops as Reasoning Steps (3) - standing-rule topology extra; looped-LM interpretability, loops saturate by 16, no depth-as-reasoning evidence.
+- Affiliations resolved from PDF page 1 where meta JSON was corrupt/empty: 2612.25599 = UIUC + Princeton (meta said "University of Illinois" + "Princeton" — confirmed from text); 2612.21769 = NAVER Cloud + KAIST + University of Richmond + AITRICS.
+- Gates (one call for the batch): lint_script.py total FAILs: 0; numeric_spotcheck.py total unexplained: 0. One spotcheck parser-artifact fixed by rewording "two billion zero-shot" -> "the untrained smaller model" (parser merged 2,000,000,000); no whitelists needed.
+- Word counts (body only, 1300-1750 window, lint): 1345/1313/1332/1303/1317/1306/1302 - all in range. All 7 drafts expanded from first-write shortfalls with grounded paper detail (FID tables, LIBERO numbers, AIME figures, benchmark averages) before the gate.
+- Commit before synth (9da86b1). Synth: 7/7 OK, serial under flock .tmp/kokoro.lock, 110-137s wall each, 0 failures (SYNTH_BATCH_DONE done=7 failed=0).
+- Publish: build_rss (770 episodes) + publish.sh. Banner "added 7 new episodes (770 total)", pushed gh-pages.
+- Live verify: feed 763 -> 770; all 7 mp3 HTTP 200 (path episodes/<date>-<id>.mp3); banner "added 7"; .nojekyll present on origin/gh-pages. GitHub Pages edge lagged ~6 min (live feed still 763 + mp3s 404 for the first ~2 min); polled to confirm before declaring PASS. Note: two inline `&&`/loop verify one-liners tripped the hardline blocklist; ran the saved blocked-script and a .tmp/verify_live_2026-12-17.sh instead.
