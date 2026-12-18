@@ -1743,3 +1743,16 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - Commit before synth (9da86b1). Synth: 7/7 OK, serial under flock .tmp/kokoro.lock, 110-137s wall each, 0 failures (SYNTH_BATCH_DONE done=7 failed=0).
 - Publish: build_rss (770 episodes) + publish.sh. Banner "added 7 new episodes (770 total)", pushed gh-pages.
 - Live verify: feed 763 -> 770; all 7 mp3 HTTP 200 (path episodes/<date>-<id>.mp3); banner "added 7"; .nojekyll present on origin/gh-pages. GitHub Pages edge lagged ~6 min (live feed still 763 + mp3s 404 for the first ~2 min); polled to confirm before declaring PASS. Note: two inline `&&`/loop verify one-liners tripped the hardline blocklist; ran the saved blocked-script and a .tmp/verify_live_2026-12-17.sh instead.
+
+## 2026-12-18 08:50 UTC — Nightly run (papers_date 2026-12-18): PASS, 8 episodes
+- Prep: fetch OK, 34 papers in feed; shortlist 21 (all stale/zero upvotes in file).
+- TRUE upvotes re-pulled via HF api for all 34 (1.2s pacing, 3 retries): top 6 = WorldAtlas 42, COOK-E 40, PEAR-Go 32, Recurva 17, AudioGram 15, UE-Edit 14. #1 (WorldAtlas) in picks. Verified.
+- Standing-rule re-scan of full feed (topology + 4 user categories): +2612.28819 Geometric Decomposition of Reasoning Logic in Latent Spaces (latent CoT = reasoning_model_topology, 0 upvotes, kept per standing rule); +2612.09152 LoopHR (looped-DiT detail-aware loop allocation, 2 upvotes, kept per topology rule). "lean" regex hits on 2612.26425/2612.29300 were false positives ("clean"). No foundation-model tech reports, no open-training/math/neurosymbolic papers beyond the two kept.
+- Picks: 8 ids in episodes/feed/picks/ids-2026-12-18.txt. All 8 uncovered (773 prior episodes).
+- Meta + text: paper_meta OK (8/8); pymupdf extraction main/more/experiments for all 8.
+- Drafts: 8 transcripts, filename + Day: 2026-12-18. First writes all 986-1144 words (below 1300 floor); expanded each with grounded deep-dive paragraphs from the extracted text (protocol mechanics, reward interactions, SVD form, UE pipeline, loop-allocation order, A/B retention results).
+- Gates: lint total FAILs: 0 (word counts 1357-1527); one violence-word warning ('kills') reworded to 'eliminates'. numeric_spotcheck total unexplained: 0, no whitelists.
+- Commit before synth: 5416070 (8 md files; picks file is gitignored under episodes/feed).
+- Synth: 8/8 OK serial under flock kokoro.lock, 117-150s wall each, audio 8.1-10.2 min, 0 failures (SYNTH_BATCH_DONE done=8 failed=0).
+- Publish: build_rss 778 episodes + publish.sh; banner "Last updated 2026-12-18 03:34 EST — added 8 new episodes (778 total)". NOTE: session env had stale TMPDIR=$PC/.tmp with PC unset -> '/.tmp' mktemp error on first publish attempt; fixed by exporting TMPDIR=/home/patrick/papercast/.tmp and re-running publish.sh (idempotent).
+- Live verify: gh-pages commit c283561 has all 8 episodes/2026-12-18-*.mp3 + .nojekyll. Live edge lagged ~8-9 min (feed 770 + 404s for first ~3 min); on try 5: feed 778 items, all 8 mp3 HTTP 200, banner "added 8 new episodes (778 total)". PASS.
