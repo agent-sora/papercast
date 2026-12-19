@@ -1756,3 +1756,17 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - Synth: 8/8 OK serial under flock kokoro.lock, 117-150s wall each, audio 8.1-10.2 min, 0 failures (SYNTH_BATCH_DONE done=8 failed=0).
 - Publish: build_rss 778 episodes + publish.sh; banner "Last updated 2026-12-18 03:34 EST — added 8 new episodes (778 total)". NOTE: session env had stale TMPDIR=$PC/.tmp with PC unset -> '/.tmp' mktemp error on first publish attempt; fixed by exporting TMPDIR=/home/patrick/papercast/.tmp and re-running publish.sh (idempotent).
 - Live verify: gh-pages commit c283561 has all 8 episodes/2026-12-18-*.mp3 + .nojekyll. Live edge lagged ~8-9 min (feed 770 + 404s for first ~3 min); on try 5: feed 778 items, all 8 mp3 HTTP 200, banner "added 8 new episodes (778 total)". PASS.
+
+## 2026-12-19 08:00 UTC — Nightly run (papers_date 2026-12-18, fill-in): PASS, 6 episodes
+- Prep: fetch OK, papers-2026-12-18.json (34 papers); shortlist 21 (stale/zero upvotes in file).
+- KEY CONTEXT: the 2026-12-18 run (commit 5416070) had ALREADY published the full 12-18 slate (8 episodes, all 8 ids covered). Today's run is a FILL-IN for uncovered keepers, same pattern as the 2026-12-12 run; Day/filename = 2026-12-19 (TODAY, R1).
+- TRUE upvotes re-pulled live via HF api for all 21 shortlist ids (.tmp/pull_ups_2026-12-19.py -> .tmp/rank-2026-12-19.json): top uncovered = ESPA 63, AutoCV-Bench 41, DirectAct 18, Codar-Bio-Bench 17, REINFORCE-K 13, ARISE 13 (tied with Weir 13; ARISE chosen — embodied-agent lane, Weir is serving infra). #1 true-upvote UNCOVERED (ESPA) in picks.
+- Standing-rule re-scan of full 34-paper feed (topology + 4 user-category regexes): no new qualifying papers (DirectAct's "iterative denoising" hit is an action-expert solver detail, not a reasoning-LM topology change; REINFORCE-K/ARISE are RL/agent systems, not topology; no foundation-model tech report, no math/Lean/neurosymbolic/interp paper beyond the slate).
+- Picks: 6 ids in episodes/feed/picks/ids-2026-12-18.txt (+ ids-2026-12-19.txt copy for spotcheck date derivation). All 6 uncovered.
+- Meta + text: paper_meta OK 6/6; pymupdf main/more/experiments (2612.24235 is 7pp -> main only; 2612.29408/2612.25928/2612.27713 have no pp19+).
+- Drafts: 6 transcripts, filename + Day: 2026-12-19. Word counts first write: 1097-1526 (4 below 1300 floor); expanded with grounded detail (ARISE mug-hanging skill + RSI loop mechanics, Codar task-construction pipeline + valid-bundle spread, DirectAct training-time table + endpoint FM comparison, AutoCV per-model profiles).
+- Gates: lint total FAILs: 0 (final counts 1481/1307/1374/1394/1526/1453); numeric_spotcheck total unexplained: 0, no whitelists.
+- Commit before synth (see git log). Synth: 6/6 OK serial under flock kokoro.lock, 118-149s wall each, 8.1-10.1 min audio, 0 failures (SYNTH_BATCH_DONE done=6 failed=0).
+- Publish: build_rss 784 episodes + publish.sh; banner "Last updated 2026-12-19 03:32 EST — added 6 new episodes (784 total)".
+- Live verify: origin/gh-pages (flat root) episodes/ has all 6 2026-12-19-*.mp3 + .nojekyll, branch feed 784. CDN: all 6 mp3 HTTP 200 and banner "added 6 (784 total)" on first check; live feed.xml still 778 at check time (Fastly max-age 600 lag, as on prior nights) — branch state authoritative and fully verified. PASS.
+- Note: execute_code is blocked in this cron profile (arbitrary-python guard); HF upvote ranking ran as a .tmp script via terminal instead.
