@@ -1,40 +1,43 @@
-"""Re-pull live upvote counts from the HF papers API for one day's fetched feed.
+#!/usr/bin/env python3
+"""Fetch TRUE upvotes from the HF API for a set of candidate arXiv ids.
 
-Cron's nightly picks files carry stale/zero upvotes, so this script re-queries
-https://huggingface.co/api/papers/<id> for every paper in episodes/feed/papers-<D>.json
-and writes the sorted results to episodes/feed/picks/true-upvotes-<D>.json.
+The upvote counts stored in selected-*.json snapshots are often stale or
+zero, so nightly picks must be re-ranked against the live API
+(https://huggingface.co/api/papers/<id>). This script re-pulls every id in
+the given list with honest pacing (1s), tolerates per-id failures, and
+writes episodes/feed/true_upvotes-<date>.json.
 
-Usage:
-    .venv/bin/python debugging/fetch_true_upvotes.py 2026-11-02
+Usage: debugging/fetch_true_upvotes.py <selected-json> <out-json>
 """
-import json, sys, time, urllib.request, os
+import json, sys, time, urllib.request
 
-PC = os.environ.get("PC", "/home/patrick/papercast")
+PC = "/home/patrick/papercast"
+
+def fetch(id):
+    req = urllib.request.Request(
+        f"https://huggingface.co/api/papers/{id}",
+        headers={"User-Agent": "papercast-nightly/1.0 (contact: patrick)"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.loads(r.read())
 
 def main():
-    day = sys.argv[1]
-    feed = json.load(open(f"{PC}/episodes/feed/papers-{day}.json"))
-    papers = feed["papers"]
-    results = []
-    for p in papers:
-        pid = p.get("arxiv_id") or p.get("id") or p.get("paper_id")
+    sel_path, out_path = sys.argv[1], sys.argv[2]
+    sel = json.load(open(sel_path))
+    results = {}
+    for p in sel:
+        pid = p.get("arxiv_id") or p.get("id")
         try:
-            req = urllib.request.Request(
-                f"https://huggingface.co/api/papers/{pid}",
-                headers={"User-Agent": "papercast/1.0 (nightly digest)"})
-            with urllib.request.urlopen(req, timeout=20) as r:
-                j = json.load(r)
-            results.append({"id": j.get("id"), "upvotes": j.get("upvotes"),
-                            "title": j.get("title", p.get("title"))})
-        except Exception as e:  # keep going on single-paper failures
-            results.append({"id": pid, "upvotes": None,
-                            "title": (p.get("title") or "") + f"  [ERR {e}]"})
-        time.sleep(0.5)
-    results.sort(key=lambda x: (x["upvotes"] is None, -(x["upvotes"] or 0)))
-    out = f"{PC}/episodes/feed/picks/true-upvotes-{day}.json"
-    json.dump(results, open(out, "w"), indent=1)
-    for r in results:
-        print(r["upvotes"], r["id"], (r["title"] or "")[:100])
+            d = fetch(pid)
+            results[pid] = {"upvotes": d.get("upvotes"), "title": d.get("title")}
+            time.sleep(1.0)
+        except Exception as e:
+            results[pid] = {"upvotes": None, "title": p.get("title"), "error": str(e)}
+            time.sleep(3)
+    for pid, r in sorted(results.items(), key=lambda kv: (kv[1].get("upvotes") is None,
+                                                          -(kv[1].get("upvotes") or 0))):
+        print(pid, r.get("upvotes"), "|", (r.get("title") or "")[:70])
+    json.dump(results, open(out_path, "w"), indent=1)
+    print("saved", out_path)
 
 if __name__ == "__main__":
     main()
