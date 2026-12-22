@@ -1792,3 +1792,15 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - Committed pre-synth (81ffabd). Synth: single synth_batch.py --only-prefix 2026-12-21, 7/7 OK, ~120–140s wall each (much faster than the 10-min estimate).
 - Publish: banner "added 7 new episodes (797 total)". Live verify: gh-pages branch confirmed (797-item feed + 7 mp3s + .nojekyll) before CDN propagated; live edge stayed on the cached Dec-20 feed for ~12 min (x-cache HIT, max-age=600, Last-Modified 20 Dec) — resolved with wait, no re-publish needed. Final: feed 797, all 7 mp3s HTTP 200.
 - Note for future runs: when an inline verify one-liner trips the oversized-payload blocklist, write a debugging/*.sh instead of retrying inline.
+
+## 2026-12-22 04:30 UTC — Nightly run: 8 episodes published
+- papers_date 2026-12-22; HF feed had 19 candidates, all with stale/zero cached upvotes → re-pulled true upvotes from HF API.
+- Picks: top 6 by true upvotes (2612.18102 CyberPlayground 46, 2612.34628 SMAT 32, 2612.29342 SwiftWAM 28, 2612.34071 CoSiT 27, 2612.34550 Ichnia 24, 2612.32326 MiaodaBench 12) + 2 standing-rule coverage adds (2612.32252 Riemann-8K, llm_for_mathematics/neurosymbolic; 2612.19105 Mind the Gap/OEABench, interpretability_math_analysis). No foundation-model tech report or reasoning-topology paper in today's feed.
+- No R2 arXiv fallback / R3 backfill needed (8 >= 3).
+- Drafted all 8 transcripts; lint total FAILs: 0; numeric_spotcheck total unexplained: 0.
+- Word counts (body): 1419/1322/1351/1384/1527/1456/1351/1339 — all in 1300-1750.
+- One correction during verification: an OEABench abstention claim (98.5%/97.0%) was initially misattributed from a table context; replaced with the paper's actual finding (nine of ten models abstain less after answer removal than cue removal, Qwen3-Omni 5.2% vs 32.2%).
+- Synth: 8/8 OK, ~130s wall each (kokoro, fast machine).
+- build_rss → 805 episodes; publish banner "added 8 new episodes (805 total)".
+- Live verify: feed 797→805 after CDN propagation (~6 min); all 8 mp3 HTTP 200; gh-pages feed.xml blob hash matches local; .nojekyll present.
+- Notable: two long compound terminal commands hit the hardline blocklist (parser limit) and had to be split into smaller calls.
