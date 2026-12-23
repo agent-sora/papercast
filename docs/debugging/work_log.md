@@ -1804,3 +1804,13 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - build_rss → 805 episodes; publish banner "added 8 new episodes (805 total)".
 - Live verify: feed 797→805 after CDN propagation (~6 min); all 8 mp3 HTTP 200; gh-pages feed.xml blob hash matches local; .nojekyll present.
 - Notable: two long compound terminal commands hit the hardline blocklist (parser limit) and had to be split into smaller calls.
+
+## 2026-12-23 03:00 UTC — Nightly batch (7 episodes, PUBLISHED)
+- Nightly prep: fetch OK (HF papers_date 2026-12-23, 33 papers); no prior 2026-12-23 episodes (no duplicate guard).
+- True-upvote re-pull (HF API /api/papers/<id>): top-6 = 2612.36899 WorkX (69), 2612.35593 MiniSkydive (61), 2612.35514 SIMON (52), 2612.36998 LoopConf (24), 2612.30173 AstraBrain-Agent (22), 2612.35410 BeyondDRC (21).
+- Standing-rule re-scan of full feed: +1 interpretability add 2612.34997 OVHead (OV-Circuit Attribution reranking — interpretability_math_analysis). No foundation-model tech report or reasoning-topology paper in today's feed (SIMON/MiniSkydive/AstraBrain are embodied-agent "loops", not LM-topology). Total: 7 episodes.
+- Picks file: episodes/feed/picks/ids-2026-12-23.txt (7 ids). #1 (WorkX) verified present.
+- Drafted all 7 transcripts (Day = 2026-12-23 per R1). Lint: all landed under 1300 floor first pass (1077–1263); expanded each with a grounded technical paragraph; AstraBrain needed a second small bump (1263->1286->1301). Final body words: WorkX 1518, MiniSkydive 1324, SIMON 1311, LoopConf 1362, AstraBrain 1301, BeyondDRC 1395, OVHead 1444. lint total FAILs: 0; numeric_spotcheck total unexplained: 0 (first run clean).
+- Committed pre-synth (85097c9). Synth: single synth_batch.py --only-prefix 2026-12-23, 7/7 OK, 109–148s wall each (kokoro).
+- build_rss -> 812 episodes; publish banner "added 7 new episodes (812 total)".
+- Live verify: gh-pages branch has 812-item feed + 7 mp3s under episodes/ + .nojekyll. CDN edge held cached 805 feed / 404 mp3s for ~4-5 min (max-age 600), then propagated: feed 812, all 7 mp3s HTTP 200 (correct path is /papercast/episodes/<date>-<id>.mp3, not repo-root).
