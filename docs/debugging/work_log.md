@@ -1814,3 +1814,22 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - Committed pre-synth (85097c9). Synth: single synth_batch.py --only-prefix 2026-12-23, 7/7 OK, 109–148s wall each (kokoro).
 - build_rss -> 812 episodes; publish banner "added 7 new episodes (812 total)".
 - Live verify: gh-pages branch has 812-item feed + 7 mp3s under episodes/ + .nojekyll. CDN edge held cached 805 feed / 404 mp3s for ~4-5 min (max-age 600), then propagated: feed 812, all 7 mp3s HTTP 200 (correct path is /papercast/episodes/<date>-<id>.mp3, not repo-root).
+
+## 2026-12-24 08:53 UTC — nightly batch (7 episodes)
+- Fetch: nightly_prep.sh OK; HF feed for 2026-12-24 = 26 papers, shortlist 13.
+- Picks (true HF upvotes re-pulled via .tmp/upvote_pull.py, cached values were stale/0):
+  2612.37536 MemoraX (74), 2612.39625 Agent-Venus (47, foundation-model report),
+  2612.34691 LiveGeneBench (28), 2612.37032 Touch-AoE (26), 2612.38306 WorldRUA (24),
+  2612.37079 OneFlow (23), 2612.38228 GDL (3, kept via fast-weight/state-space topology lane).
+- Drafted all 7 in one pass (1305-1538 words each); 3 landed under the 1300 lint floor on
+  first count and were expanded by 2-3 grounded patches each — no new numbers introduced.
+- Gates: lint FAILs 0; numeric_spotcheck unexplained 0 (all clean, no whitelisting needed).
+- Committed before synth (9b77758); serial synth under flock: 7/7 OK, 0 failed
+  (111-145s wall each, ~17 min total).
+- build_rss.py is in scripts/ (NOT repo root) — first build attempt failed with the
+  root-relative path; correct invocation: scripts/build_rss.py --episodes-dir episodes
+  --site-dir site --config config.yaml.
+- Publish: banner "added 7 new episodes (819 total)".
+- Live verify (after ~6 min GH Pages deploy lag, initial 404s were propagation only):
+  feed 819 items, 14 refs to 2026-12-24, all 7 new mp3s HTTP 200, nojekyll present,
+  7 titles at top of feed.
