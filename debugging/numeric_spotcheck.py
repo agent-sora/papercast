@@ -83,6 +83,13 @@ ALLOWED = {
     # mis-parses spoken "eight hundred fifty eight thousand" (858000) as 158000
     # (verified 2026-12-15).
     ("2612.19038", "hundred fifty eight thousand"),
+    # 2612.39353 (Multivac-RSI, 2026-12-26): Table 4 "Tokens (M)" column carries
+    # "347.1" (three-layer Codex, winning run) and "167.3" (OpenCode). Checker's
+    # M-unit scale lookup fails on the decimal "347.1 M" form, so the spoken
+    # "three hundred forty seven million" / "one hundred sixty seven million" are
+    # whitelisted (verified 2026-12-26).
+    ("2612.39353", "three hundred forty seven million"),
+    ("2612.39353", "one hundred sixty seven million"),
     # 2612.19976 (Valen-Decision-1.5, 2026-12-15): "five open ... models" sits next
     # to "twenty-seven billion" (the 27B model); parser merges into phantom 32B
     # (verified 2026-12-15).
