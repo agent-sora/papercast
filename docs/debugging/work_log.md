@@ -2,6 +2,35 @@
 
 All timestamps UTC.
 
+## 2026-12-26 03:00 UTC — night-shift batch (8 episodes, publish date 2026-12-26)
+- Continued an interrupted 2026-12-25 run that had DRAFTED 5 episodes (31967, 32186,
+  39353, 39578, 41368) but never committed / synth'd / published them. Per R1 (date = publish
+  date) all were re-dated + renamed to 2026-12-26 (debugging/redate_batch.py, body preserved,
+  Upvotes refreshed to true HF values). Final slate = true-upvote top-6 by publish-time snapshot
+  (31967=79, 32186=73, 35524=53, 39353=47, 39578=36, 38897=32) plus two already-drafted extras,
+  41368 RSI-Galaxy (31) and 41057 NPO (11). ReSink (32186) also satisfies rule-b (reasoning-model
+  topology: SSM/attention hybrid). 3 NEW transcripts drafted this run: 35524 Omni-Agent (Oxford/NUS),
+  38897 LLaVA-OneVision-2.5 (Glint/MVP Lab), 41057 Nesterov Policy Optimization (Microsoft
+  Research). Total 8 episodes.
+- Reverted 37 stray `Voice: bf_isabella` front-matter edits the prior run had left on committed
+  episodes (git checkout -- episodes/). Voice: must be ABSENT from front matter.
+- Fixed ungrounded numbers from prior-run drafts after hand-verification against the corpus:
+  41368 "8.38 vs scaffold-free" -> "8.37 vs static pass-at-four" (Table 2, 27B internalization
+  Hybrid +8.37 pp over Static Pass@4, macro avg); 39353 "350M tokens" -> "347M" (Table 4 Tokens(M)
+  347.1 three-layer Codex / 167.3 OpenCode); 41057 AIME mean + Sokoban decimals normalized to
+  match corpus exactly (51.67% / 88.67% / 40.62%). Added the 2.73 / 5.85 policy-lag versions from
+  the corpus. Whitelisted 39353's 347M / 167M in numeric_spotcheck.py (checker can't parse the
+  decimal "347.1 M" table-unit form — both verified grounded in Table 4).
+- Gates: lint_script total FAILs:0 (word counts 1300–1345, all in [1300,1750]); numeric_spotcheck
+  total unexplained:0. Committed 438551a (8 .md + debugging helpers).
+- Serial synth under flock $PC/.tmp/kokoro.lock (single --only-prefix 2026-12-26 invocation):
+  8/8 OK, 69–94 min audio each, ~15 min wall. (First launch failed: $PC unset -> /.tmp path;
+  re-ran with PC=/home/patrick/papercast explicitly.)
+- build_rss.py -> 827 episodes; publish.sh -> gh-pages pushed, banner "added 8 new episodes
+  (827 total)". Live verify: CDN edge lagged ~20 min (feed 819, mp3 404s) before refreshing;
+  after propagation all 8 mp3s HTTP 200 (5.3–6.8 MB) and feed.xml shows 827 items with newest
+  pubDate Sat 26 Dec 2026. gh-pages source of truth was correct throughout (e3e4d37).
+
 ## 2026-11-25 03:00 UTC — night-shift batch (7 episodes)
 - HF shortlist for 2026-11-25 gave a working batch of 7 (top true-upvote + standing-rule re-scan):
   2611.31205 ACAP (top upvote, S-Lab NTU / Oxford / ACE Robotics),

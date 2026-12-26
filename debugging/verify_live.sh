@@ -1,28 +1,15 @@
-#!/usr/bin/env bash
-# debugging/verify_live.sh — cache-busted verification of the live papercast
-# site and feed. Usage: bash debugging/verify_live.sh
+#!/bin/bash
+# Live-verify the 2026-12-26 publish: feed count, new items, each MP3 status.
 set -u
-CB="cb=$RANDOM"
+PC=/home/patrick/papercast
 BASE="https://agent-sora.github.io/papercast"
-echo "=== live feed headers (cache-busted) ==="
-curl -s -I -H "Cache-Control: no-cache" "$BASE/feed.xml?$CB" | grep -iE "HTTP/|last-modified|etag|cache-control|age:|date:|x-|server"
-echo
-echo "live feed item count:"
-curl -s -H "Cache-Control: no-cache" "$BASE/feed.xml?$CB" | grep -c "<item>"
-echo
-echo "=== live html (cache-busted) ==="
-curl -s -H "Cache-Control: no-cache" "$BASE/index.html?$CB" -o /tmp/live.html
-echo "html bytes: $(wc -c < /tmp/live.html)"
-echo "mp3 refs: $(grep -c mp3 /tmp/live.html)"
-echo "2026-09-20 refs: $(grep -c '2026-09-20' /tmp/live.html)"
-echo "2609.20807 refs:"
-grep -o '2609\.20807[^"< ]*' /tmp/live.html | head -4
-echo "banner:"
-grep -o 'Last updated[^<]*' /tmp/live.html
-echo
-echo "=== newest feed items (title + pubDate) ==="
-curl -s -H "Cache-Control: no-cache" "$BASE/feed.xml?$CB" | grep -E "<title>|<pubDate>" | head -12
-echo
-echo "=== local site for comparison ==="
-echo "local feed items: $(grep -c '<item' site/feed.xml)"
-grep -o 'Last updated[^<]*' site/index.html 2>/dev/null || grep -o 'Last updated[^<]*' site/index.html
+IDS="31967 32186 35524 38897 39353 39578 41057 41368"
+F="$PC/.tmp/feedcheck_live.xml"
+curl -s "$BASE/feed.xml?cb=$RANDOM" -o "$F"
+echo "total items: $(grep -c '<item>' "$F")"
+echo "12-26 items: $(grep -c '2026-12-26-2612' "$F")"
+echo "=== mp3 status ==="
+for id in $IDS; do
+  code=$(curl -s -o /dev/null -w "%{http_code} %{size_download}" "$BASE/episodes/2026-12-26-2612.$id.mp3?cb=$RANDOM")
+  echo "2612.$id -> $code"
+done
