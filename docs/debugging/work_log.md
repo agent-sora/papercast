@@ -1862,3 +1862,30 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - Live verify (after ~6 min GH Pages deploy lag, initial 404s were propagation only):
   feed 819 items, 14 refs to 2026-12-24, all 7 new mp3s HTTP 200, nojekyll present,
   7 titles at top of feed.
+
+## 2026-12-27 08:10 UTC — Nightly run (weekend backfill, papers_date 2026-12-25)
+
+- Fetch OK via nightly_prep.sh. papers_date snapped back to 2026-12-25 (weekend).
+- 2026-12-26 batch had already re-dated/published 5 orphaned 12-25 drafts + 3 new; 8 keepers from selected-2026-12-25.json remained uncovered.
+- True upvotes re-pulled via HF API /api/papers/<id> (cached values were stale/0). Low-activity day: range 5-11.
+- Standing-rule re-scan of full papers-2026-12-25.json feed: no foundation-model tech reports, no reasoning-topology papers.
+- Top-6 cut (2 deferred to future backfill: SpaceNeXt 2612.30876 up=6, DreamTamer 2612.39173 up=5):
+  1. 2612.32047 Human-Venus (11) — #1 verified in picks
+  2. 2612.41332 CADFlow (10)
+  3. 2612.40097 State in Plain Words (10)
+  4. 2612.39741 DESA (7)
+  5. 2612.38977 CalibFlow (7)
+  6. 2612.33738 SingVL (7)
+- Picks: episodes/feed/picks/ids-2026-12-27.txt (6 ids; also mirrored to ids-2026-12-25.txt for spotcheck date derivation).
+- Meta: paper_meta.py for all 8 (meta cache lacks upvotes field -> front-matter Upvotes taken from live HF API values).
+- Text via pymupdf: pages 0-7, 8-15, 19-28 for all 8.
+- Day = 2026-12-27 (TODAY) per R1 backfill rule; filename prefix 2026-12-27.
+- Drafted 6 transcripts myself; all landed under 1300 on first lint (1139-1350 range after 2 rounds of grounded expansion patches).
+- Gates: lint total FAILs: 0 (final body words 1302-1353); numeric_spotcheck total unexplained: 0 (all 6 OK, no whitelisting needed).
+- Note: one write_file path typo sent 2612.38977 to /home/patrick/paprick/... — recovered with mv + rmdir (rm -rf is blocklisted).
+- Committed pre-synth: 3acdbb5 (also swept in the uncommitted Voice: stamps from the 12-26 batch).
+- Synth: serial, single synth_batch.py --only-prefix 2026-12-27 under flock (background).
+- Synth: 6/6 OK, 108-126s wall each (~12 min total). Note: first background launch failed exit 66 — $PC was unset in that shell so flock targeted /.tmp/kokoro.lock; relaunched with absolute lock path.
+- build_rss: 833 episodes. Publish banner: "added 6 new episodes (833 total)".
+- Live verify: gh-pages feed.xml blob hash matches local (a4fbe49); 6 mp3s on branch; .nojekyll present. CDN edge held cached 827 feed / 404 mp3s for ~10 min, then propagated: feed 833, all 6 mp3s HTTP 200.
+- PUBLISHED.
