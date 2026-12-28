@@ -1889,3 +1889,14 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - build_rss: 833 episodes. Publish banner: "added 6 new episodes (833 total)".
 - Live verify: gh-pages feed.xml blob hash matches local (a4fbe49); 6 mp3s on branch; .nojekyll present. CDN edge held cached 827 feed / 404 mp3s for ~10 min, then propagated: feed 833, all 6 mp3s HTTP 200.
 - PUBLISHED.
+
+## 2026-12-28 08:52 UTC — nightly (papers_date 2026-12-28)
+
+- Full batch, 6 episodes (top-6 true upvotes + 1 standing-rule pick 2612.40074, interpretability).
+- True upvotes re-pulled live (shortlist stale/0): 41456=53, 34357=38, 37610=20, 41334=11, 39241=11, 40074=8.
+- Episodes: 2612.41456 Uspace (native streaming MLLM, spatial reasoning + reconstruction), 2612.34357 Angle-Scheduled Muon (optimizer schedule), 2612.37610 SHINE (intent-switch benchmark+harness), 2612.41334 NumericBridge (GPU/NPU numerical-discrepancy agent, Huawei), 2612.39241 SteerGen (write-once temporal policy guardrail, UIUC), 2612.40074 Subliminal Traces (interpretability, magnitude readout).
+- Gates: lint total FAILs 0, numeric_spotcheck total unexplained 0.
+- Synth: 6/6 mp3 OK (first fg run timed out at 3/6 after 420s; restarted in background, skipped 3 existing, wrote remaining 3).
+- Build: 839 episodes -> site. Publish: "added 6 new episodes (839 total)".
+- Live verify: gh-pages branch CONFIRMED (839 items, all 6 mp3s present, .nojekyll present) via git fetch origin gh-pages. LIVE edge still showing 833/404 at log time — GitHub Pages deploy latency, not a push failure.
+
