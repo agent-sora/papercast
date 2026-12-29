@@ -1900,3 +1900,11 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - Build: 839 episodes -> site. Publish: "added 6 new episodes (839 total)".
 - Live verify: gh-pages branch CONFIRMED (839 items, all 6 mp3s present, .nojekyll present) via git fetch origin gh-pages. LIVE edge still showing 833/404 at log time — GitHub Pages deploy latency, not a push failure.
 
+
+## 2026-12-29 03:00-04:45 UTC — nightly full batch (7 episodes)
+- HF upvote ranking (live API): 42213=14, 41890=7, 27445=5, 42483=4, 41976=4, 42338=2, 44397=0. paper_meta.py upvotes all None again (known); ranked from HF API.
+- 7 episodes drafted (TerraWeld, Chronicle, ContrastFlow, Team Agents, SpeedCUA, Code2World2Action, ReDAPT); ReDAPT covered under reasoning-model-topology standing rule (looped/recurrent depth).
+- Gates: lint 0 FAILs, numeric_spotcheck 0 unexplained (after fixing spoken-out integers in Chronicle/ReDAPT to grounded decimal form).
+- Synth: 7/7 OK, ~10-13 min audio each, ~2 min wall each, no failures.
+- selected-2026-12-29.json rebuilt (selector had omitted 42213 + zeroed upvotes) via .tmp/fix_selected_json.py.
+- Published: 846 total, banner "added 7 new episodes". CDN lagged ~12 min after push before 846/200s went live; verified all 7 mp3 HTTP 200 + feed count.
