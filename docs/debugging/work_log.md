@@ -1908,3 +1908,11 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - Synth: 7/7 OK, ~10-13 min audio each, ~2 min wall each, no failures.
 - selected-2026-12-29.json rebuilt (selector had omitted 42213 + zeroed upvotes) via .tmp/fix_selected_json.py.
 - Published: 846 total, banner "added 7 new episodes". CDN lagged ~12 min after push before 846/200s went live; verified all 7 mp3 HTTP 200 + feed count.
+
+## 2026-12-30 09:20 UTC — Nightly batch (7 episodes), published
+- Feed: 22 papers on HF day 2026-12-30. True-upvote re-pull (debugging/fetch_upvotes.py): top 6 = 2612.44245 (60), 2612.45409 (53), 2612.43788 (33), 2612.45443 (30), 2612.45348 (21), 2612.47147 (18, tie broken over 2612.43752); + 2612.46746 LossSlice (12) via standing rule b (shared-KV/looped-transformer topology).
+- Drafted 7 transcripts (Day 2026-12-30), lint total FAILs: 0, numeric_spotcheck total unexplained: 0.
+- Synth: 7/7 OK under flock (116-138s wall each, ~9 min total).
+- build_rss: 853 episodes. publish.sh: "added 7 new episodes (853 total)", pushed gh-pages (df478c0).
+- Live verify: feed 846->853 after Pages deploy lag (~10 min); all 7 mp3s HTTP 200 at /episodes/2026-12-30-<id>.mp3; .nojekyll present on origin/gh-pages.
+- Pitfalls: (1) first publish.sh call timed out at 180s mid-clone; reran with 600s. (2) Live mp3 check initially 404'd because enclosure URLs are under /episodes/, not the site root — re-tested with correct path. (3) 2612.45443 meta had an affiliation glitch; used Tsinghua University; South China University of Technology manually.
