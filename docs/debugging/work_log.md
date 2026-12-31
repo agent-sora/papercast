@@ -1916,3 +1916,19 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
 - build_rss: 853 episodes. publish.sh: "added 7 new episodes (853 total)", pushed gh-pages (df478c0).
 - Live verify: feed 846->853 after Pages deploy lag (~10 min); all 7 mp3s HTTP 200 at /episodes/2026-12-30-<id>.mp3; .nojekyll present on origin/gh-pages.
 - Pitfalls: (1) first publish.sh call timed out at 180s mid-clone; reran with 600s. (2) Live mp3 check initially 404'd because enclosure URLs are under /episodes/, not the site root — re-tested with correct path. (3) 2612.45443 meta had an affiliation glitch; used Tsinghua University; South China University of Technology manually.
+
+## 2026-12-31 04:00 UTC — nightly run (7 episodes, published)
+- Papers_date 2026-12-31, 28 papers fetched, 14 selected. True-upvote re-pull ranked all 14 (HF upvotes were 0 in selected-*.json); top 7 picked:
+  2612.48994 Omni Agents' Last Exam (52), 2612.47620 LYNIC clinical world model (35), 2612.46430 VisualFD-27k (23),
+  2612.48821 SkyCUA (17), 2612.45939 looping CoT (16), 2612.47186 WorldBind (11), 2612.47240 Dory2.0 4B (6).
+- Standing-rule coverage: 2612.45939 (looping/recurrent depth) and 2612.47240 (GDP+attention hybrid, looped LM) = reasoning-topology lane;
+  2612.47620 = LLM-for-math-adjacent? No — clinical JEPA (kept for upvotes). No new foundation-model tech reports in feed.
+- Full text via pymupdf pages 0-7/8-15(/19-28 experiments); text files initially wrote as <id>-.txt (stray dash) — renamed to <id>.txt
+  to match lint/spotcheck expectations.
+- Drafted 7 transcripts (1300-1607 words each). Lint: 4 word-count FAILs + banned 'magic' x2 + violence 'killing' -> all fixed,
+  final lint total FAILs: 0. numeric_spotcheck: total unexplained: 0 on first run (all numbers grounded).
+- Synth: first foreground call timed out at 420s killing synth after 2/7; NO_TRANSCRIPTS_MATCHED from --only-prefix with bare id
+  (prefix is the DATE, not the id) — one --only-prefix 2026-12-31 invocation under flock covers the batch. Restarted in background;
+  skipped 2 existing, synthesized 5, failed 0. Total ~12 min.
+- Build + publish: 860 episodes, banner "added 7 new episodes (860 total)", pushed gh-pages. Live verification: Pages deploy lagged
+  ~10 min (remote gh-pages had all files + .nojekyll from the first check); after ~10 min feed=860, all 7 mp3s HTTP 200.
