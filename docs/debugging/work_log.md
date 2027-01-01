@@ -1932,3 +1932,13 @@ Live verify: feed.xml 395 items; all 7 mp3 HTTP 200; git fetch origin/gh-pages, 
   skipped 2 existing, synthesized 5, failed 0. Total ~12 min.
 - Build + publish: 860 episodes, banner "added 7 new episodes (860 total)", pushed gh-pages. Live verification: Pages deploy lagged
   ~10 min (remote gh-pages had all files + .nojekyll from the first check); after ~10 min feed=860, all 7 mp3s HTTP 200.
+
+## 2027-01-01 03:0x UTC — Nightly run
+- HF feed thin: 6 papers, 2 keepers → ran arxiv_search.py --days 5 (229 candidates, 19 lane hits) + backfill.py (7 keepers for 12-31).
+- True upvotes (HF API re-pull): DreamOne 23, webProgramBench 11, Reflex-RUA 10, Dropout Forcing 6, UniPR 5, dataset distillation 1.
+- Slate: 7 episodes published today (top-6 cut + standing rules): 2612.51192 DreamOne (video-only self-improving WAM, LIBERO 74.2→82.5), 2612.44359 webProgramBench (full-stack reconstruction, best 41.02%, zero Almost-Solved), 2612.47935 Reflex-RUA (fast-slow robot agents, 50.9% avg), 2612.49296 Dropout Forcing (resampled mask, 240s, 11.1s), 2612.48314 UniPR (omni-modal program representation), 2612.43344 looped self-attention equivariance (topology lane), 2612.44904 Gzip in Isabelle/HOL (agent wrote spec+proofs; LLM-for-math lane).
+- Dropped from slate (budget): 2612.43762, 2612.46343 BanglaGram, 2612.48799, 2612.48731, 2612.47867 — may backfill next night.
+- paper_meta.py exited 1 on all 12 (authors are plain strings, AttributeError in script) — read meta/*.json directly; script still needs fixing.
+- Gates: lint total FAILs: 0; numeric_spotcheck total unexplained: 0 (7/7 OK).
+- Committed drafts pre-synth (9e8f57e); synth running serial under kokoro.lock.
+- Synth: 7/7 OK (110-150s wall each, ~16 min total). Published; live verified: feed 867 items, banner "added 7 new episodes (867 total)", all 7 mp3s HTTP 200, .nojekyll present on gh-pages.
