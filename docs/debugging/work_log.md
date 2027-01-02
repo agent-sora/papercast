@@ -2,6 +2,36 @@
 
 All timestamps UTC.
 
+## 2027-01-02 08:45 UTC — night-shift batch (4 episodes, publish date 2027-01-02)
+- papers_date D = 2027-01-01 (holiday → all 21 HF papers at 0 upvotes). 7 episodes already
+  dated 2027-01-01 and published by the prior run, so no top-6 slate was possible (no true
+  upvotes to rank on). R3 backfill (backfill.py --min-kept 2 --max-days 2) found 6 uncovered
+  filter-passing keepers for 2027-01-01 → full-batch path. Covered the top 4 (dropped
+  2612.41929 ACGaussian — weakest topical fit; 2612.49288 MatDuet — video-material extraction
+  not a standing lane). arXiv R2 fallback shortlist was produced but not needed (backfill
+  supplied ≥3).
+- 4 episodes drafted, all Day = 2027-01-02 per R1:
+  - 2612.49973 ABForge (Zhejiang/Tongji/UCL) — ablation-design post-training of Qwen-3-8B
+    (SFT + GRPO, audit-in-the-loop CoT). llm_for_mathematics / scientific-reasoning lane.
+  - 2612.47348 CausalMix (UIUC) — hybrid causal-discovery benchmark, GPT-6-Astra vs GIES,
+    graph-edit scoring. llm_for_mathematics lane.
+  - 2612.48539 ReconViaGen-Agent (GenuX/CUHK-SZ/Tsinghua) — open-weight VLM scene
+    reconstruction via generative 3D object placement + coding skill; ReconSceneNet dataset.
+  - 2609.37656 VTRACE (UQ) — faithful token attribution for VLMs; modality-aware pairwise
+    attribution + closed-form path aggregation. interpretability_math_analysis lane.
+- Gates: lint FAILs:0 (all 4 in 1300-1750 after top-ups), numeric_spotcheck unexplained:0
+  (ABForge corpus counts 146,089/125,884/90,272/80,327 written as exact digits grounded in
+  the text file; VTRACE 9,163/8,343 exact). Committed before synth (7b6536c).
+- Synth serial under no flock (single process): done=4 failed=0, ~137-145 s wall each
+  (~9.3-9.8 min audio). build_rss → 871 episodes. publish.sh banner "added 4 new episodes
+  (871 total)".
+- Live verify: GitHub Pages build was slow (large 871-mp3 push) — status "building" for ~11
+  min, then "built". After build completed: feed 867→871, all 4 mp3s HTTP 200, banner
+  "2027-01-02 03:34 EST — added 4 new episodes (871 total)", remote gh-pages tip d7242936
+  has all 4 files + .nojekyll. NOTE: the publish.sh "OK" is emitted right after push, before
+  the Pages build finishes; live propagation of a full-mp3 push can take ~10-15 min. Poll
+  pages/builds/latest before declaring a 404 a real failure.
+
 ## 2026-12-26 03:00 UTC — night-shift batch (8 episodes, publish date 2026-12-26)
 - Continued an interrupted 2026-12-25 run that had DRAFTED 5 episodes (31967, 32186,
   39353, 39578, 41368) but never committed / synth'd / published them. Per R1 (date = publish
